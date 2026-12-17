@@ -1175,7 +1175,10 @@
   var waT = MOBILE ? '_blank' : 'cgwa';
   function dmMail(d) {
     var p = d.produits || [];
-    return 'mailto:' + encodeURIComponent(d.email) + '?subject=' + encodeURIComponent('Votre demande de devis CENTRAL GYM') + '&body=' + encodeURIComponent('Bonjour' + (d.prenom ? ' ' + d.prenom : '') + ',\n\nMerci pour votre demande de devis' + (p.length ? ' (' + p.map(function (x) { return x.title; }).join(', ') + ')' : '') + '. Je prépare votre proposition et je reviens vers vous très vite.\n\nBien à vous,\nJordane\nCENTRAL GYM');
+    var su = 'Votre demande de devis CENTRAL GYM', bo = 'Bonjour' + (d.prenom ? ' ' + d.prenom : '') + ',\n\nMerci pour votre demande de devis' + (p.length ? ' (' + p.map(function (x) { return x.title; }).join(', ') + ')' : '') + '. Je prépare votre proposition et je reviens vers vous très vite.\n\nBien à vous,\nJordane\nCENTRAL GYM';
+    // Sur ordinateur, l'e-mail s'ouvre dans Gmail (nouvelle fenêtre de rédaction) ; sur téléphone, dans l'app mail réglée par défaut.
+    if (!MOBILE) return 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(d.email) + '&su=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(bo);
+    return 'mailto:' + encodeURIComponent(d.email) + '?subject=' + encodeURIComponent(su) + '&body=' + encodeURIComponent(bo);
   }
   var tgt = function (h) { return h.indexOf('web.whatsapp.com') !== -1 ? waT : '_blank'; };
   function waUrl(d, msg, tel) {
@@ -1420,7 +1423,7 @@
     var TL = function (href, ic, t, tg) { return '<a class="tile" target="' + tg + '" rel="noopener" href="' + href + '">' + ic + '<span>' + t + '</span></a>'; };
     var tiles = [];
     if (m.telephone) { tiles.push(TL(d ? waUrl(d, 'Bonjour' + (m.prenom ? ' ' + m.prenom : '') + ', Jordane de CENTRAL GYM. ') : dmWa(m), IC.wa, 'WhatsApp', waT)); tiles.push(TL('tel:+' + dmTel(m.telephone), IC.phone, 'Appeler', '_self')); }
-    if (m.email) tiles.push(TL(dmMail(m), IC.mail, 'E-mail', '_self'));
+    if (m.email) tiles.push(TL(dmMail(m), IC.mail, 'E-mail', MOBILE ? '_self' : '_blank'));
     return '<div class="bx cl"><div class="clh"><div><b>' + esc(nom) + '</b>' + (sous ? '<span>' + esc(sous) + '</span>' : '') + '</div>' + chip + '</div>' +
       '<ul class="co">' + L(IC.phone, m.telephone) + L(IC.mail, m.email) + L(IC.pin, adr) + '</ul>' +
       (tiles.length ? '<div class="tiles" style="grid-template-columns:repeat(' + tiles.length + ',1fr)">' + tiles.join('') + '</div>' : '') + '</div>';
@@ -1824,7 +1827,7 @@
   lst.addEventListener('click', function (e) {
     var li = e.target.closest('li[data-k]'), x = li && dosMap[li.dataset.k]; if (!x) return;
     var a = e.target.closest('a[href]'), t = '';
-    if (a) { var h = a.getAttribute('href'); t = /whatsapp\.com|wa\.me/.test(h) ? (/relanc/i.test(a.textContent) ? 'relance' : 'whatsapp') : h.indexOf('tel:') === 0 ? 'appel' : h.indexOf('mailto:') === 0 ? 'email' : ''; }
+    if (a) { var h = a.getAttribute('href'); t = /whatsapp\.com|wa\.me/.test(h) ? (/relanc/i.test(a.textContent) ? 'relance' : 'whatsapp') : h.indexOf('tel:') === 0 ? 'appel' : (h.indexOf('mailto:') === 0 || h.indexOf('mail.google.com') !== -1) ? 'email' : ''; }
     else if (e.target.closest('[data-dact="claude"]')) t = 'claude';
     else if (e.target.closest('[data-act="copy"]')) t = 'lien';
     if (t) { noter(x, t); if (oid === x.k) setTimeout(render, 400); }
