@@ -1220,7 +1220,30 @@
   var CATS = [['nouvelle', 'Nouvelles demandes'], ['prep', 'Devis à préparer'], ['relance', 'À relancer'], ['encaisser', 'À encaisser']];
   var xNom = function (x) { return x.d ? x.d.client_nom : dmNom(x.m); };
   var xKey = function (x) { return x.d ? dOf(x.d) + x.d.created_at : String(x.m.created_at).slice(0, 10) + x.m.created_at; };
+  /* Urgence d'un dossier à traiter : r = palier (0 le plus pressé), t = depuis quand il attend */
+  function urg(x) {
+    var c = cat(x), d = x.d, m = x.m, H = 36e5;
+    var urgent = m && /urgent/i.test(m.delai || '');
+    if (c === 'nouvelle') return { r: urgent || Date.now() - new Date(m.created_at) > 4 * H ? 0 : 1, t: m.created_at };
+    if (c === 'prep') return { r: urgent ? 0 : m.attente ? 3 : 2, t: m.created_at };
+    if (c === 'relance') { var jr = joursRestants(d); return { r: d.nb_ouvertures >= 3 || (jr !== null && jr <= 2) ? 0 : 1, t: d.derniere_ouverture || d.created_at }; }
+    if (c === 'encaisser') return { r: Date.now() - new Date(d.signe_at) > 3 * 24 * H ? 1 : 2, t: d.signe_at || d.created_at };
+    return { r: 9, t: '' };
+  }
+  /* Dans À faire : l'étiquette dit l'action, la ligne dessous dit pourquoi */
+  function xAct(x) {
+    var c = cat(x), d = x.d, m = x.m;
+    if (c === 'nouvelle') return { k: 'new', l: 'Répondre', s: 'Demande reçue ' + quand(m.created_at) };
+    if (c === 'prep') return { k: 'violet', l: 'Préparer le devis', s: m.attente ? 'En attente : ' + esc(m.attente) : 'Demande reçue ' + quand(m.created_at) };
+    if (c === 'relance') {
+      var jr = joursRestants(d);
+      return { k: 'amber', l: 'Relancer', s: jr !== null && jr <= 2 ? (jr <= 0 ? 'Expire ce soir' : jr === 1 ? 'Expire demain' : 'Expire dans 2 jours') : d.nb_ouvertures >= 3 ? 'Ouvert ' + d.nb_ouvertures + ' fois, pas signé' : opened(d) ? 'Ouvert ' + quand(d.derniere_ouverture || d.consulte_at) + ', pas signé' : 'Envoyé ' + quand(d.created_at) + ', pas encore ouvert' };
+    }
+    if (c === 'encaisser') return cauAtt(d) ? { k: 'amber', l: 'Vérifier la caution', s: 'Signé ' + quand(d.signe_at) } : { k: 'blue', l: 'Encaisser', s: 'Signé ' + quand(d.signe_at) + (d.paiement_carte ? ' · carte proposée' : ' · virement attendu') };
+    return null;
+  }
   function xStat(x) {
+    if (filtre === 'todo' || filtre.indexOf('q:') === 0) { var a = xAct(x); if (a) return a; }
     if (x.d) return stat(x.d);
     var m = x.m;
     if (m.statut === 'nouvelle') return { k: 'new', l: 'Nouvelle demande', s: 'Reçue ' + quand(m.created_at) };
@@ -1267,7 +1290,7 @@
   function alertes(x) {
     var d = x.d, m = x.m, a = [];
     var mort = d && ['annule', 'archive'].indexOf(etat(d)) !== -1;
-    if (m && !d && m.statut !== 'sans_suite' && m.statut !== 'devis' && !jOf(x).length) {
+    if (m && !d && m.statut === 'nouvelle' && !jOf(x).length) {
       var att = Date.now() - new Date(m.created_at);
       if (att > 4 * 36e5) a.push('<i class="al">Sans réponse · ' + duree(att) + '</i>');
     }
@@ -1586,7 +1609,7 @@
     /* Bandeau de période : le mois affiché et ce qui a été signé */
     var mi = mois ? moisDispo.indexOf(mois) : -1;
     $('[data-per]').innerHTML = vueTodo
-      ? '<p class="pt">' + (filtre === 'todo' ? 'Tout ce qui attend une action de votre part, tous mois confondus.' : '<button class="lk" type="button" data-f="todo">← Tout ce qui est à faire</button>') + '</p>'
+      ? '<p class="pt">' + (filtre === 'todo' ? 'Tout ce qui attend une action, le plus urgent en haut.' : '<button class="lk" type="button" data-f="todo">← Tout ce qui est à faire</button>') + '</p>'
       : '<div class="mo"><button type="button" data-mo="1" aria-label="Mois précédent"' + (mi === moisDispo.length - 1 ? ' disabled' : '') + '>' + IC.chev + '</button>' +
         '<label><span>' + (mois ? moisLabel(mois) : 'Tous les mois') + '</span><select data-mois aria-label="Choisir le mois"><option value="">Tous les mois</option>' + moisDispo.map(function (mm) { return '<option value="' + mm + '"' + (mois === mm ? ' selected' : '') + '>' + moisLabel(mm) + '</option>'; }).join('') + '</select></label>' +
         '<button type="button" data-mo="-1" aria-label="Mois suivant"' + (mi <= 0 ? ' disabled' : '') + '>' + IC.chev + '</button></div>' +
@@ -1612,26 +1635,18 @@
     var mt = function (x) { return x.d ? Number(x.d.montant_ttc || 0) : -1; };
     list.sort(function (a, b) {
       if (tri === 'montant') return mt(b) - mt(a);
+      if (vueTodo) { var ua = urg(a), ub = urg(b); return ua.r - ub.r || (ua.t < ub.t ? -1 : ua.t > ub.t ? 1 : 0); }
       var u = xKey(a), v = xKey(b);
       return tri === 'ancien' ? (u < v ? -1 : u > v ? 1 : 0) : (u < v ? 1 : u > v ? -1 : 0);
     });
     if (oid && !list.some(function (x) { return x.k === oid; })) oid = null;
     shown = list.filter(function (x) { return x.d; }).map(function (x) { return x.d; });
     var html = '';
-    if (filtre === 'todo' && tri !== 'montant') {
+    if (vueTodo) {
+      // Une seule liste : le plus urgent en haut, une étiquette dit quoi faire
       var hors = list.filter(function (x) { return !cat(x); });
       if (hors.length) html += '<li class="grp"><b>Dossier ouvert</b><span></span></li>' + hors.map(xRow).join('');
-      CATS.forEach(function (c) {
-        var gl = list.filter(function (x) { return cat(x) === c[0]; });
-        if (!gl.length) return;
-        var rp = !!repli[c[0]] && !q, vis = rp ? gl.filter(function (x) { return x.k === oid; }) : gl.filter(function (x, i) { return i < CAP || x.k === oid; });
-        html += '<li class="grp gb' + (rp ? ' rp' : '') + '"><button type="button" data-g="' + c[0] + '" aria-expanded="' + !rp + '">' + IC.chev + '<b>' + c[1] + '</b><em>' + gl.length + '</em></button>' +
-          (gl.length > CAP && !rp ? '<button class="lk" type="button" data-f="q:' + c[0] + '">Tout voir</button>' : '') + '</li>' + vis.map(xRow).join('') +
-          (!rp && gl.length > vis.length ? '<li class="mr"><button type="button" data-f="q:' + c[0] + '">Voir les ' + (gl.length - vis.length) + ' autres' + IC.chev + '</button></li>' : '');
-      });
-    } else if (filtre.indexOf('q:') === 0 && tri !== 'montant') {
-      var cq = CATS.filter(function (c) { return 'q:' + c[0] === filtre; })[0];
-      html += '<li class="grp"><b>' + cq[1] + '</b><span>' + list.length + ' dossier' + (list.length > 1 ? 's' : '') + '</span></li>' + list.map(xRow).join('');
+      html += list.filter(function (x) { return !!cat(x); }).map(xRow).join('');
     } else {
       var cur = null;
       list.forEach(function (x) {
