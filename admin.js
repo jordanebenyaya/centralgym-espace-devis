@@ -594,6 +594,8 @@
   var eur0 = function (n) { return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n).replace(/\u202f/g, '\u00a0'); };
   var dt = function (s) { return s ? new Date(s).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(' ', ' à ') : ''; };
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+  // Liens et images venant du formulaire : seulement centralgym.fr et Shopify (jamais de lien piégé)
+  var sur = function (u) { u = String(u || ''); return /^https:\/\/([a-z0-9-]+\.)*(centralgym\.fr|shopify\.com|myshopify\.com|shopifycdn\.com)(\/|$)/i.test(u) ? u : ''; };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ESC[c]; }); };
   var num = function (s) { if (!s) return null; var n = Number(String(s).replace(/[\s\u00a0\u202f\u20ac]/g, '').replace(/\.(?=\d{3}(\D|$))/g, '').replace(',', '.')); return isFinite(n) ? n : null; };
 
@@ -774,7 +776,7 @@
     t = t === 'HT' ? 'HT' : 'TTC';
     form.montant_type.value = t; extra.tva_exo = t === 'HT' && !!exo;
     $('[data-mt]').textContent = t;
-    $('[data-mt-note]').textContent = extra.tva_exo ? 'TVA non applicable' : '';
+    $('[data-mt-note]').textContent = extra.tva_exo ? 'TVA non applicable' : t === 'HT' ? 'Montant HT : pas de paiement par carte (il encaisserait le HT)' : '';
   }
   $('[data-mt]').addEventListener('click', function () { setMt(form.montant_type.value === 'HT' ? 'TTC' : 'HT', false); draftLater(); });
 
@@ -978,13 +980,13 @@
         lien_empreinte: c && !form.lien_empreinte.hidden ? form.lien_empreinte.value.trim() : '',
         lien_paiement: fixUrl(form.lien_paiement.value),
         montant_type: form.montant_type.value, tva_exo: !!extra.tva_exo,
-        paiement_carte: revolut.indexOf(form.societe.value) !== -1 && form.paiement_carte.checked,
+        paiement_carte: revolut.indexOf(form.societe.value) !== -1 && form.paiement_carte.checked && (form.montant_type.value !== 'HT' || !!extra.tva_exo),
         empreinte_auto: revolut.indexOf(form.societe.value) !== -1, tampon_bpa: true
       }).then(function (j) {
         var numero = form.numero.value.trim();
         $('[data-done-eb]').textContent = v ? 'Version ' + j.version + ' en ligne' : 'Lien prêt';
         $('[data-done-t]').textContent = form.client_nom.value.trim();
-        $('[data-done-s]').textContent = (v ? 'Même lien, rien à renvoyer. ' : '') + 'Devis ' + numero + (form.montant_ttc.value ? ' · ' + eur(num(form.montant_ttc.value)) + (form.montant_type.value === 'HT' ? ' HT' : '') : '') + (c ? ' · caution ' + eur(c) : '') + (form.paiement_carte.checked || form.lien_paiement.value.trim() ? ' · paiement par carte' : '') + (form.valide_jusqu.value ? ' · valable jusqu’au ' + ddmm(form.valide_jusqu.value) : '');
+        $('[data-done-s]').textContent = (v ? 'Même lien, rien à renvoyer. ' : '') + 'Devis ' + numero + (form.montant_ttc.value ? ' · ' + eur(num(form.montant_ttc.value)) + (form.montant_type.value === 'HT' ? ' HT' : '') : '') + (c ? ' · caution ' + eur(c) : '') + ((form.paiement_carte.checked && (form.montant_type.value !== 'HT' || !!extra.tva_exo)) || form.lien_paiement.value.trim() ? ' · paiement par carte' : '') + (form.valide_jusqu.value ? ' · valable jusqu’au ' + ddmm(form.valide_jusqu.value) : '');
         $('[data-done-url]').value = j.url;
         $('[data-wa]').href = v ? 'https://wa.me/?text=' + encodeURIComponent('Bonjour, votre devis CENTRAL GYM N° ' + numero + ' a été mis à jour. Il se signe directement en ligne, au même lien : ' + j.url) : waLink(numero, j.url);
         $('[data-wa]').textContent = v ? 'Prévenir sur WhatsApp' : 'Envoyer sur WhatsApp';
@@ -1340,8 +1342,9 @@
   function demandeCorps(m, court) {
     var prods = (m.produits || []).map(function (p) {
       var meta = ['Quantité ' + (p.qty || 1), p.vendor, p.sku ? 'réf. ' + p.sku : '', p.prix ? eur0(p.prix) + ' sur le site' : ''].filter(Boolean).map(esc).join(' · ');
-      var t = p.url ? '<a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' : '<b>' + esc(p.title) + '</b>';
-      return '<li>' + (p.image ? '<img src="' + esc(p.image) + '" alt="" loading="lazy">' : '<i class="noimg">' + IC.box + '</i>') + '<div>' + t + '<span>' + meta + '</span></div></li>';
+      var pu = sur(p.url), pi = sur(p.image);
+      var t = pu ? '<a href="' + esc(pu) + '" target="_blank" rel="noopener">' + esc(p.title) + '</a>' : '<b>' + esc(p.title) + '</b>';
+      return '<li>' + (pi ? '<img src="' + esc(pi) + '" alt="" loading="lazy">' : '<i class="noimg">' + IC.box + '</i>') + '<div>' + t + '<span>' + meta + '</span></div></li>';
     }).join('');
     var KV = function (k, v) { return v ? '<div><dt>' + k + '</dt><dd>' + esc(v) + '</dd></div>' : ''; };
     var es = estim(m);
@@ -1599,7 +1602,7 @@
     scope.forEach(function (x) {
       var p = ph(x), d = x.d;
       if (p === 'annule') return;
-      if (p === 'archive' || p === 'sans_suite') { n.archive++; return; }
+      if (p === 'archive' || p === 'sans_suite') { n.archive++; if (d) k.envoyes++; return; }
       n.tous++;
       if ((d && (p === 'attente' || p === 'relance')) || p === 'hors') n.encours++;
       if (p === 'signe') n.signes++;
@@ -1625,7 +1628,7 @@
         '<button type="button" data-mo="-1" aria-label="Mois suivant"' + (mi <= 0 ? ' disabled' : '') + '>' + IC.chev + '</button></div>' +
       ST(mois ? 'Signé en ' + moisLabel(mm).split(' ')[0].toLowerCase() : 'Signé ce mois-ci', eur0(sg.m), sx(sg.mn, 'devis') + ' · HT', 'gr') +
       ST('Signé en ' + an, eur0(sg.a), sx(sg.an, 'devis') + ' · HT') +
-      ST('À encaisser', eur0(sg.enc), sg.encN ? sx(sg.encN, 'devis signé') + ' non payé' + (sg.encN > 1 ? 's' : '') : 'Tout est réglé', 'bl') +
+      ST('À encaisser', eur0(sg.enc), sg.encN ? sx(sg.encN, 'devis signé') + ' non payé' + (sg.encN > 1 ? 's' : '') + ' · TTC' : 'Tout est réglé', 'bl') +
       ST('Taux de signature', taux + ' %', k.signe + ' sur ' + sx(k.envoyes, 'devis'));
     var vueTodo = filtre === 'todo' || filtre.indexOf('q:') === 0;
     $('[data-chips]').innerHTML = [['todo', 'Aujourd’hui', n.todo], ['encours', 'Devis en cours', n.encours], ['signes', 'Signés', n.signes], ['expire', 'Expirés', n.expire], ['archive', 'Archivés', n.archive], ['tous', 'Tous', n.tous]].filter(function (f) {
