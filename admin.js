@@ -25,6 +25,7 @@
     chev: I('<path d="M9 6l6 6-6 6"/>'),
     pen: I('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>'),
     card: I('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>'),
+    bank: I('<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/>'),
     archive: I('<rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v11a1 1 0 001 1h12a1 1 0 001-1V8"/><path d="M10 12h4"/>'),
     clock: I('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
     file: I('<path d="M14 3H6a1 1 0 00-1 1v16a1 1 0 001 1h12a1 1 0 001-1V8z"/><path d="M14 3v5h5"/>'),
@@ -171,27 +172,32 @@
     '.cgd [data-pane]{animation:cgdf .3s ease}',
     '@keyframes cgdf{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}',
     '@media(prefers-reduced-motion:reduce){.cgd [data-pane]{animation:none}}',
-    '.cgd-pm{position:fixed;inset:0;z-index:9997;background:rgba(20,16,10,.38);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit;animation:cgdz .15s ease}',
-    '.cgd-pm .pmc{position:relative;width:min(440px,100%);background:#fff;border-radius:22px;padding:28px 28px 22px;box-shadow:0 24px 70px rgba(0,0,0,.22);color:#4a4a4a;font-size:15px;line-height:1.5;text-align:left}',
-    '.cgd-pm h3{margin:0 0 4px!important;font-size:20px;font-weight:700;color:#111;letter-spacing:-.01em}.cgd-pm .pms{margin:0!important;color:#8a8a8a;font-size:14px}',
-    '.cgd-pm .pmd{margin:12px 0 0!important;padding:9px 12px;border-radius:10px;background:#eef4fb;color:#1f4f86;font-size:13.5px;font-weight:600}',
-    '.cgd-pm label{display:block;margin:18px 0 7px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8a5a35}',
-    '.cgd-pm .pmi{display:flex;align-items:center;gap:8px;border:1px solid #e2dfda;border-radius:12px;padding:0 14px;height:52px}.cgd-pm .pmi:focus-within{border-color:#111}',
-    '.cgd-pm .pmi input{flex:1;min-width:0;border:0!important;outline:0;background:none;font:inherit;font-size:24px;font-weight:700;color:#111;padding:0!important;box-shadow:none!important;font-variant-numeric:tabular-nums}.cgd-pm .pmi span{font-size:18px;font-weight:600;color:#8a8a8a}',
-    '.cgd-pm .pmq{display:flex;gap:6px;margin-top:8px}.cgd-pm .pmq button,.cgd-pm .pmg button{height:32px;padding:0 13px;border:1px solid #e4e1dc;border-radius:60px;background:#fff;color:#1a1a1a;font:inherit;font-size:13px;font-weight:600;cursor:pointer}',
-    '.cgd-pm .pmq button.on,.cgd-pm .pmg button.on{background:#1a1a1a;border-color:#1a1a1a;color:#fff}',
-    '.cgd-pm .pmg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.cgd-pm .pmg button{padding:0 6px}',
-    '.cgd-pm *{box-sizing:border-box}.cgd-pm .pmdt{width:100%;height:44px;border:1px solid #e2dfda;border-radius:12px;padding:0 12px;font:inherit;font-size:15px;color:#111;background:#fff}',
-    '.cgd-pm .pmn{min-height:21px;margin:14px 0 0!important;font-size:13.5px;color:#4a4a4a}.cgd-pm .pmn.warn{color:#b3261e}',
-    '.cgd-pm .pmf{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}',
-    '.cgd-pm .pmc2,.cgd-pm .pmok{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:60px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}',
-    '.cgd-pm .pmc2{border:1px solid #e4e1dc;background:#fff;color:#111}.cgd-pm .pmok{border:1px solid #1a1a1a;background:#1a1a1a;color:#fff}.cgd-pm .pmok svg{width:17px;height:17px}.cgd-pm .pmok[disabled]{opacity:.5}',
+    '.cgd-pm{position:fixed;inset:0;z-index:9997;background:rgba(20,16,10,.36);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;font-family:inherit;animation:cgdz .15s ease}',
+    '.cgd-pm *{box-sizing:border-box}',
+    '.cgd-pm .pmc{position:relative;width:min(420px,100%);background:#fff;border-radius:26px;padding:34px 30px 26px;box-shadow:0 30px 80px rgba(0,0,0,.22);color:#4a4a4a;font-size:15px;line-height:1.5;text-align:center}',
+    '.cgd-pm .pmk{margin:0 0 6px!important;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#8a5a35}',
+    '.cgd-pm h3{margin:0!important;font-size:21px;font-weight:700;color:#111;letter-spacing:-.01em;line-height:1.25}.cgd-pm .pms{margin:4px 0 0!important;color:#8a8a8a;font-size:13.5px}',
+    '.cgd-pm .pmi{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:26px auto 0;padding:0 0 10px;border-bottom:2px solid #ece9e4;max-width:280px}.cgd-pm .pmi:focus-within{border-bottom-color:#111}',
+    '.cgd-pm .pmi input{width:3em;max-width:100%;min-width:0;border:0!important;outline:0;background:none;font:inherit;font-size:40px;font-weight:700;color:#111;padding:0!important;box-shadow:none!important;text-align:center;letter-spacing:-.02em;font-variant-numeric:tabular-nums}.cgd-pm .pmi span{font-size:26px;font-weight:600;color:#b0a79c}',
+    '.cgd-pm .pmq{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:14px}',
+    '.cgd-pm .pmq button{height:30px;padding:0 13px;border:1px solid #e7e4df;border-radius:60px;background:#fff;color:#4a4a4a;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}.cgd-pm .pmq button:hover{border-color:#111;color:#111}.cgd-pm .pmq button.on{background:#f3efe9;border-color:#d9cfc3;color:#111}',
+    '.cgd-pm .pmg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:24px auto 0;padding:4px;background:#f3f1ed;border-radius:14px;max-width:300px}',
+    '.cgd-pm .pmg button{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border:0;border-radius:11px;background:none;color:#6a6a6a;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s,color .15s}.cgd-pm .pmg button svg{width:18px;height:18px}',
+    '.cgd-pm .pmg button.on{background:#fff;color:#111;box-shadow:0 1px 3px rgba(0,0,0,.1)}',
+    '.cgd-pm .pml{display:inline-flex;align-items:center;gap:10px;margin-top:16px;font-size:13.5px;color:#8a8a8a}.cgd-pm .pmdt{height:36px;border:1px solid #e7e4df;border-radius:10px;padding:0 10px;font:inherit;font-size:14px;color:#111;background:#fff}',
+    '.cgd-pm .pmn{min-height:21px;margin:14px 0 0!important;font-size:13.5px;color:#6a6a6a}.cgd-pm .pmn.warn{color:#b3261e}',
+    '.cgd-pm .pmok{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:52px;margin-top:14px;border:1px solid #1a1a1a;border-radius:60px;background:#1a1a1a;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}.cgd-pm .pmok svg{width:18px;height:18px}.cgd-pm .pmok[disabled]{opacity:.5}',
     '.cgd-pm .pmx{position:absolute;top:16px;right:16px;width:34px;height:34px;border:0;border-radius:50%;background:#f3f1ed;color:#4a4a4a;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}.cgd-pm .pmx svg{width:16px;height:16px}',
-    '@media(max-width:600px){.cgd-pm{align-items:flex-end;padding:0}.cgd-pm .pmc{border-radius:22px 22px 0 0;padding:24px 20px calc(20px + env(safe-area-inset-bottom))}.cgd-pm .pmf button{flex:1;justify-content:center}}',
-    '.cgd .rg{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#f7f9fc;border:1px solid #e6edf6}',
-    '.cgd .rgt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13.5px}.cgd .rgt b{color:#1f4f86}.cgd .rgt span{color:#6a6a6a;font-weight:600}',
-    '.cgd .rgb{height:6px;border-radius:6px;background:#dfe8f3;margin:8px 0 6px;overflow:hidden}.cgd .rgb i{display:block;height:100%;border-radius:6px;background:#2f6fb5}',
-    '.cgd .rg ul{list-style:none;margin:0!important;padding:0!important}.cgd .rg li{display:flex;justify-content:space-between;gap:10px;margin:0;font-size:13px;color:#6a6a6a}.cgd .rg li b{color:#111;font-weight:600;font-variant-numeric:tabular-nums}',
+    '@media(max-width:600px){.cgd-pm{align-items:flex-end;padding:0}.cgd-pm .pmc{width:100%;border-radius:26px 26px 0 0;padding:30px 22px calc(22px + env(safe-area-inset-bottom))}.cgd-pm .pmi input{font-size:36px}}',
+    '.cgd .enc{margin:0 0 18px}.cgd .enh{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:#8a5a35}.cgd .enh b{letter-spacing:0;font-size:13px;color:#2f6fb5}',
+    '.cgd .enm{display:flex;align-items:baseline;gap:8px;margin:6px 0 0!important}.cgd .enm b{font-size:30px;font-weight:700;color:#111;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}.cgd .enm span{color:#8a8a8a;font-size:14px}',
+    '.cgd .eng{display:block;height:8px;border-radius:8px;background:#e8eef6;margin:12px 0 14px;overflow:hidden}.cgd .eng b{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#2f6fb5,#4d8fd6)}',
+    '.cgd .enc.ok .enh b{color:#1f7a4d}.cgd .enc.ok .eng{background:#e3f1e9}.cgd .enc.ok .eng b{background:#1f7a4d}',
+    '.cgd .enc ul{list-style:none;margin:0!important;padding:0!important;border-top:1px solid #f0ede8}',
+    '.cgd .enc li{display:flex;align-items:center;gap:12px;margin:0;padding:11px 0;border-bottom:1px solid #f0ede8}.cgd .enc li>i{width:32px;height:32px;flex:none;border-radius:10px;background:#f3f1ed;color:#6a6a6a;display:flex;align-items:center;justify-content:center}.cgd .enc li>i svg{width:16px;height:16px}',
+    '.cgd .enc li>span{flex:1;min-width:0;color:#111;font-weight:600;font-size:14.5px;line-height:1.3}.cgd .enc li small{display:block;font-weight:400;color:#8a8a8a;font-size:12.5px}.cgd .enc li>b{color:#111;font-weight:600;font-variant-numeric:tabular-nums}',
+    '.cgd .enc li.rs>i{background:#eef4fb;color:#2f6fb5}.cgd .enc li.rs>span{color:#2f6fb5}.cgd .enc li.rs>b{color:#2f6fb5;font-size:16px;font-weight:700}',
+    '.cgd [data-list] .mg{display:block;width:120px;max-width:100%;height:4px;border-radius:4px;background:#e3eaf3;margin-top:6px;overflow:hidden}.cgd [data-list] .mg b{display:block;height:100%;background:#2f6fb5;border-radius:4px}',
     '.cgd-toast{position:fixed;font-family:inherit;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:#fff;font-size:14.5px;font-weight:600;padding:12px 22px;border-radius:60px;opacity:0;transition:opacity .25s,transform .25s;z-index:9999;pointer-events:none;max-width:calc(100vw - 40px);text-align:center}',
     '.cgd-toast.on{opacity:1;transform:translateX(-50%)}',
     '@media(max-width:1100px){.cgd .c2{display:none}.cgd .c1 .dtm{display:inline}}',
@@ -620,6 +626,7 @@
   var revolut = [];
   var eur = function (n) { return n == null || n === '' ? '—' : new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR' }).format(n).replace(/\u202f/g, '\u00a0'); };
   var fr2 = function (n) { return new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n).replace(/\u202f/g, '\u00a0'); };
+  var eurC = function (n) { n = Number(n || 0); return Math.round(n * 100) % 100 ? eur(n) : eur0(n); };
   var eur0 = function (n) { return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n).replace(/\u202f/g, '\u00a0'); };
   var dt = function (s) { return s ? new Date(s).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(' ', ' à ') : ''; };
   var ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -1051,6 +1058,7 @@
   // Paiements notés à la main (acompte, solde) : déjà reçu et reste dû
   var recu = function (d) { return Math.round((d.paiements || []).reduce(function (t, p) { return t + Number(p.montant || 0); }, 0) * 100) / 100; };
   var reste = function (d) { return d.paye_at ? 0 : Math.max(0, Math.round((Number(d.montant_ttc || 0) - recu(d)) * 100) / 100); };
+  var pct = function (d) { return d.montant_ttc ? Math.min(100, Math.round(recu(d) / Number(d.montant_ttc) * 100)) : 0; };
   var MODE_L = { virement: 'Virement', carte: 'Carte', cheque: 'Chèque', especes: 'Espèces' };
   var htOf = function (d) { var m = Number(d.montant_ttc || 0); return d.montant_type === 'HT' ? m : m / 1.2; };
   function payLink(d) {
@@ -1099,7 +1107,7 @@
     if (e === 'signe') {
       var sg = 'Signé ' + quand(d.signe_at) + (d.signe_manuel ? ', à la main' : '');
       if (d.caution && d.revolut && !cautionOk(d)) return { k: 'amber', l: 'Caution en attente', s: sg };
-      if (!d.paye_at && recu(d) > 0) return { k: 'blue', l: 'Acompte reçu', s: eur(recu(d)) + ' reçus · reste ' + eur(reste(d)) };
+      if (!d.paye_at && recu(d) > 0) return { k: 'blue', l: 'Acompte reçu', s: 'Reste ' + eurC(reste(d)), g: pct(d) };
       if (!d.paye_at) return { k: 'blue', l: 'À encaisser', s: sg + (d.paiement_carte ? ' · carte proposée' : '') };
       var pp = d.paiements || [];
       var p = (pp.length > 1 ? 'En ' + pp.length + ' fois, ' : d.paiement_mode === 'virement' ? (MODE_L[pp.length ? pp[0].mode : 'virement'] || 'Virement') + ', ' : 'Carte, ') + quand(d.paye_at);
@@ -1154,7 +1162,7 @@
     else if (e === 'archive') h = B('reactiver', IC.refresh, 'Réactiver le devis');
     else if (e === 'signe') {
       if (d.caution && d.revolut && !cautionOk(d)) h = B('caution', IC.shield, 'Actualiser la caution') + (d.paye_at ? '' : B('paiement_ajouter', IC.euro, 'Enregistrer un paiement', ' o'));
-      else if (!d.paye_at) h = B('paiement_ajouter', IC.euro, recu(d) > 0 ? 'Enregistrer le solde' : 'Enregistrer un paiement') + A(payLink(d), IC.wa, 'Rappeler le paiement', ' o');
+      else if (!d.paye_at) h = B('paiement_ajouter', IC.euro, recu(d) > 0 ? 'Encaisser le solde · ' + eurC(reste(d)) : 'Enregistrer un paiement') + A(payLink(d), IC.wa, recu(d) > 0 ? 'Rappeler le solde' : 'Rappeler le paiement', ' o');
     }
     return h ? '<div class="prim">' + h + '</div>' : '';
   }
@@ -1297,7 +1305,7 @@
       var jr = joursRestants(d);
       return { k: 'amber', l: 'Relancer', s: jr !== null && jr <= 2 ? (jr <= 0 ? 'Expire ce soir' : jr === 1 ? 'Expire demain' : 'Expire dans 2 jours') : d.nb_ouvertures >= 3 ? 'Ouvert ' + d.nb_ouvertures + ' fois, pas signé' : opened(d) ? 'Ouvert ' + quand(d.derniere_ouverture || d.consulte_at) + ', pas signé' : 'Envoyé ' + quand(d.created_at) + ', pas encore ouvert' };
     }
-    if (c === 'encaisser') return cauAtt(d) ? { k: 'amber', l: 'Vérifier la caution', s: 'Signé ' + quand(d.signe_at) } : { k: 'blue', l: 'Encaisser', s: 'Signé ' + quand(d.signe_at) + (d.paiement_carte ? ' · carte proposée' : ' · virement attendu') };
+    if (c === 'encaisser') return cauAtt(d) ? { k: 'amber', l: 'Vérifier la caution', s: 'Signé ' + quand(d.signe_at) } : recu(d) > 0 ? { k: 'blue', l: 'Encaisser le solde', s: 'Reste ' + eurC(reste(d)), g: pct(d) } : { k: 'blue', l: 'Encaisser', s: 'Signé ' + quand(d.signe_at) + (d.paiement_carte ? ' · carte proposée' : ' · virement attendu') };
     return null;
   }
   function xStat(x) {
@@ -1321,7 +1329,7 @@
       '<div class="c1">' + av + '<div><b>' + esc(xNom(x)) + (!d && m.societe && (m.prenom || m.nom) ? '<small> · ' + esc(m.societe) + '</small>' : '') + (m ? '<i class="src">Site</i>' : '') + '</b><span>' + esc(sub) + '<i class="dtm">' + (sub ? ' · ' : '') + esc(quandC) + '</i></span>' + (function () { var al = alertes(x); return al ? '<span class="als">' + al + '</span>' : ''; })() + '</div></div>' +
       '<div class="c2">' + c2 + '</div>' +
       '<div class="c3 num">' + (d ? montant(d) : (estim(m) ? '<span class="est" title="Estimation au prix du site">≈\u00a0' + eur0(estim(m)) + '</span>' : '') + '<span class="ty">' + esc(m.type_demande || m.profil || '') + '</span>') + '</div>' +
-      '<div class="c4"><span class="bdg ' + st.k + '">' + st.l + '</span>' + (st.s ? '<small>' + st.s + '</small>' : '') + '</div>' +
+      '<div class="c4"><span class="bdg ' + st.k + '">' + st.l + '</span>' + (st.s ? '<small>' + st.s + '</small>' : '') + (st.g ? '<i class="mg"><b style="width:' + st.g + '%"></b></i>' : '') + '</div>' +
       '<div class="ac">' + qa + '<span class="chev">' + IC.chev + '</span></div>' +
     '</div>' + (on ? fiche(x) : '') + '</li>';
   }
@@ -1397,7 +1405,16 @@
     var c = m.champs || {};
     return Object.keys(c).filter(function (k) { return CONNUS.indexOf(k) === -1 && c[k]; }).map(function (k) { return '<div><dt>' + esc(k) + '</dt><dd>' + esc(c[k]) + '</dd></div>'; }).join('');
   }
-  // Encaissement d'un devis réglé en plusieurs fois : barre et détail des paiements
+  // Encaissement d'un devis réglé en plusieurs fois : le total, la jauge et chaque paiement
+  function encaissement(d) {
+    var r = recu(d), t = Number(d.montant_ttc || 0), ok = !!d.paye_at;
+    return '<div class="enc' + (ok ? ' ok' : '') + '"><div class="enh"><span>' + (ok ? 'Réglé' : 'Encaissé') + '</span><b>' + pct(d) + ' %</b></div>' +
+      '<p class="enm"><b>' + eurC(ok ? t : r) + '</b><span>' + (ok ? ((d.paiements || []).length > 1 ? 'en ' + d.paiements.length + ' fois' : '') : 'sur ' + eurC(t) + (d.montant_type === 'HT' ? ' HT' : '')) + '</span></p>' +
+      '<i class="eng"><b style="width:' + (ok ? 100 : pct(d)) + '%"></b></i>' +
+      '<ul>' + (d.paiements || []).map(function (p, i) {
+        return '<li><i>' + (p.mode === 'carte' ? IC.card : IC.bank) + '</i><span>' + (i === 0 && (d.paiements.length > 1 || !ok) ? 'Acompte' : i === d.paiements.length - 1 && ok ? 'Solde' : 'Paiement') + '<small>' + ddmm(p.recu_le) + ' · ' + (MODE_L[p.mode] || 'Virement') + '</small></span><b>' + eurC(p.montant) + '</b></li>';
+      }).join('') + (ok ? '' : '<li class="rs"><i>' + IC.clock + '</i><span>Reste à encaisser</span><b>' + eurC(reste(d)) + '</b></li>') + '</ul></div>';
+  }
   function reglement(d) {
     if (d.statut !== 'signe' || !(d.paiements || []).length || d.montant_ttc == null) return '';
     var r = recu(d), pc = Math.min(100, Math.round(r / Number(d.montant_ttc) * 100));
@@ -1413,7 +1430,7 @@
     var th = thumbs[d.id];
     return '<div class="dc"><button class="th" type="button" data-act="voir" title="Voir le devis" data-th="' + d.id + '">' + (th ? '<img src="' + th + '" alt="">' : IC.file) + '</button>' +
       '<div class="dci"><div class="dct"><b>N° ' + esc(d.numero) + (d.version > 1 ? ' · v' + d.version : '') + '</b><span class="amt">' + montant(d) + '</span></div>' +
-      '<p>' + info + '</p>' + (d.objet ? '<p class="obj">' + esc(d.objet) + '</p>' : '') + reglement(d) +
+      '<p>' + info + '</p>' + (d.objet ? '<p class="obj">' + esc(d.objet) + '</p>' : '') +
       '<div class="lbs">' + B('voir', IC.voir, 'Voir') + B('dl', IC.dl, 'Télécharger') + B('print', IC.print, 'Imprimer') + (e !== 'annule' ? B('copy', IC.link, 'Copier le lien') : '') + '</div></div></div>';
   }
   var EVT = { acompte_recu: 'Acompte reçu', solde_recu: 'Solde reçu', paiement_retire: 'Paiement retiré', telecharge: 'PDF téléchargé par le client', paiement_ouvert: 'Page de paiement ouverte', paye: 'Payé par carte', paye_virement: 'Virement reçu', paye_annule: 'Paiement retiré', signe_manuel: 'Marqué signé à la main', prolonge: 'Validité prolongée', archive: 'Archivé, sans suite', reactive: 'Réactivé', caution_liberee: 'Caution libérée', caution_encaissee: 'Caution encaissée', carte_activee: 'Paiement par carte activé', carte_retiree: 'Paiement par carte retiré', paiement_ajoute: 'Lien de paiement ajouté', paiement_retire: 'Lien de paiement retiré', annule: 'Annulé' };
@@ -1450,7 +1467,7 @@
           }
           if (ev.type === 'signe') IT('', 'Signé' + (ev.details && ev.details.nom ? ' par ' + esc(ev.details.nom) : ''), when(ev.at), ctx(ev.user_agent, ev.lieu, ev.moi), '');
           else if (ev.type === 'nouvelle_version') IT('', 'Nouvelle version' + (ev.details && ev.details.version ? ' (v' + ev.details.version + ')' : '') + ' mise en ligne', when(ev.at), '', '');
-          else if (EVT[ev.type]) IT(MINEUR[ev.type] ? 'mi' : '', EVT[ev.type] + (ev.type === 'prolonge' && ev.details ? ' jusqu’au ' + ddmm(ev.details.valide_jusqu) : '') + (ev.details && ev.details.montant && /recu|virement|retire/.test(ev.type) ? ' · ' + eur(ev.details.montant) + (ev.details.mode && ev.details.mode !== 'virement' ? ' en ' + (MODE_L[ev.details.mode] || '').toLowerCase() : '') : ''), when(ev.at), ev.user_agent ? ctx(ev.user_agent, ev.lieu, ev.moi) : '', '');
+          else if (EVT[ev.type]) IT(MINEUR[ev.type] ? 'mi' : '', EVT[ev.type] + (ev.type === 'prolonge' && ev.details ? ' jusqu’au ' + ddmm(ev.details.valide_jusqu) : '') + (ev.details && ev.details.montant && /recu|virement|retire/.test(ev.type) ? ' · ' + eurC(ev.details.montant) + (ev.details.mode ? ' par ' + (MODE_L[ev.details.mode] || 'virement').toLowerCase() : '') : ''), when(ev.at), ev.user_agent ? ctx(ev.user_agent, ev.lieu, ev.moi) : '', '');
           i++;
         }
       }
@@ -1458,7 +1475,7 @@
       if (e === 'annule' || e === 'archive') IT('off', e === 'annule' ? 'Devis annulé' : 'Classé sans suite', '', '', '');
       else if (e === 'expire') IT('nx off', 'Lien expiré le ' + ddmm(d.valide_jusqu), '', '', '');
       else if (d.statut !== 'signe') IT('nx', 'Signature du client', d.valide_jusqu ? 'avant le ' + ddmm(d.valide_jusqu) : '', '', '');
-      else if (!d.paye_at && recu(d) > 0) IT('nx', 'Solde à encaisser', '', '<p class="cx"><span>Reste ' + eur(reste(d)) + ' sur ' + eur(d.montant_ttc) + '</span></p>', '');
+      else if (!d.paye_at && recu(d) > 0) IT('nx', 'Solde à encaisser · ' + eurC(reste(d)), '', '', '');
       else if (!d.paye_at) IT('nx', 'Règlement', '', '<p class="cx"><span>' + (d.paiement_carte ? 'Carte proposée sur son lien, ou virement' : 'Virement attendu') + '</span></p>', '');
       else if (d.revolut && d.caution_statut === 'authorised') IT('nx', 'Caution à libérer au retour du matériel', '', '', '');
       else IT('ok', 'Dossier réglé', '', '', '');
@@ -1524,7 +1541,7 @@
       if (e !== 'signe' && e !== 'annule') add('signe_manuel', 'data-act', IC.pen, 'Signé à la main : joindre le document', 'Signé à la main');
       if (e !== 'annule' && !d.paye_at && key) add('carte', 'data-act', IC.card, d.paiement_carte ? 'Retirer le paiement par carte' : 'Proposer le paiement par carte', d.paiement_carte ? 'Retirer la carte' : 'Paiement par carte');
       if (e !== 'annule' && !d.paiement_carte && !d.paye_at && (!key || d.lien_paiement)) add('paiement', 'data-act', IC.link, d.lien_paiement ? 'Modifier le lien de paiement' : 'Ajouter un lien de paiement', 'Lien de paiement');
-      if (recu(d) > 0 || (d.paye_at && d.paiement_mode === 'virement')) add('paiement_retirer', 'data-act', IC.refresh, 'Retirer le dernier paiement noté');
+      if (recu(d) > 0 || (d.paye_at && d.paiement_mode === 'virement')) add('paiement_retirer', 'data-act', IC.refresh, 'Retirer le dernier paiement noté', 'Corriger un paiement');
     }
     if (m && d) add('delier', 'data-dact', IC.link, 'Détacher le devis de la demande');
     if (m && !d && m.statut !== 'sans_suite' && !crea) add('st:sans_suite', 'data-dact', IC.archive, 'Classer sans suite');
@@ -1548,7 +1565,7 @@
     else if (m.statut === 'nouvelle') main = '<div class="prim"><button class="pb" type="button" data-dact="claude">' + IC.copy + 'Copier pour Claude</button><button class="pb o" type="button" data-dact="devis">' + IC.plus + 'Créer le devis</button></div>';
     else if (m.statut !== 'sans_suite') main = '<div class="prim"><button class="pb" type="button" data-dact="devis">' + IC.plus + 'Créer le devis</button><button class="pb o" type="button" data-dact="claude">' + IC.copy + 'Copier pour Claude</button></div>';
     else main = '<div class="prim"><button class="pb o" type="button" data-dact="st:en_cours">' + IC.refresh + 'Reprendre la demande</button></div>';
-    var act = '<div class="bx act"><p class="hint">' + (d ? hint(d) : dmHint(m)) + '</p>' + main + '</div>';
+    var act = '<div class="bx act">' + (d && d.statut === 'signe' && (d.paiements || []).length ? encaissement(d) : '<p class="hint">' + (d ? hint(d) : dmHint(m)) + '</p>') + main + '</div>';
     var tb = barre(x, crea);
     var notes = m ? '<div class="bx nt"><h5>Mes notes</h5>' +
       '<input class="na" data-dmf="attente" maxlength="200" placeholder="En attente de… (ex. prix Care Fitness)" value="' + esc(m.attente || '') + '">' +
@@ -1853,45 +1870,50 @@
   function fenetrePaiement(d) {
     var tot = d.montant_ttc == null ? null : Number(d.montant_ttc), deja = recu(d), rst = tot == null ? null : reste(d);
     var jour = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
-    var ov = document.createElement('div');
-    ov.className = 'cgd-pm'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Enregistrer un paiement');
+    var vir = function (n) { return new Intl.NumberFormat('fr-FR', { minimumFractionDigits: Math.round(n * 100) % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(n).replace(/\u202f|\u00a0/g, ' '); };
     var chip = function (v, t) { return '<button type="button" data-pm-v="' + v + '">' + t + '</button>'; };
-    var vir = function (n) { return String(n.toFixed(2)).replace('.', ','); };
+    var ov = document.createElement('div');
+    ov.className = 'cgd-pm'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Encaisser');
     ov.innerHTML = '<div class="pmc"><button class="pmx" type="button" data-pm-x aria-label="Fermer">' + IC.close + '</button>' +
-      '<h3>Enregistrer un paiement</h3>' +
-      '<p class="pms">' + esc(d.client_nom) + ' · N° ' + esc(d.numero) + (tot != null ? ' · ' + eur(tot) + (d.montant_type === 'HT' ? ' HT' : '') : '') + '</p>' +
-      (deja > 0 ? '<p class="pmd">Déjà reçu ' + eur(deja) + ' · reste ' + eur(rst) + '</p>' : '') +
-      '<label>Montant reçu</label><div class="pmi"><input data-pm-m inputmode="decimal" autocomplete="off" value="' + (rst != null ? vir(rst) : '') + '"><span>€</span></div>' +
-      (rst ? '<div class="pmq">' + chip(rst, deja > 0 ? 'Le solde' : 'Tout') + (deja > 0 ? '' : chip(Math.round(rst * 30) / 100, '30 %') + chip(Math.round(rst * 50) / 100, '50 %')) + '</div>' : '') +
-      '<label>Mode de paiement</label><div class="pmg">' + ['virement', 'carte', 'cheque', 'especes'].map(function (k, i) { return '<button type="button" data-pm-mode="' + k + '"' + (i ? '' : ' class="on"') + '>' + MODE_L[k] + '</button>'; }).join('') + '</div>' +
-      '<label>Reçu le</label><input class="pmdt" type="date" data-pm-d value="' + jour + '" max="' + jour + '">' +
+      '<p class="pmk">' + (deja > 0 ? 'Solde' : 'Encaissement') + '</p>' +
+      '<h3>' + esc(d.client_nom) + '</h3>' +
+      '<p class="pms">N° ' + esc(d.numero) + (tot != null ? ' · ' + eurC(tot) + (d.montant_type === 'HT' ? ' HT' : '') : '') + (deja > 0 ? ' · déjà reçu ' + eurC(deja) : '') + '</p>' +
+      '<div class="pmi"><input data-pm-m inputmode="decimal" autocomplete="off" aria-label="Montant reçu" value="' + (rst != null ? vir(rst) : '') + '"><span>€</span></div>' +
+      (rst ? '<div class="pmq">' + chip(rst, deja > 0 ? 'Le solde' : 'Tout') + (deja > 0 ? '' : chip(Math.round(rst * 30) / 100, 'Acompte 30 %') + chip(Math.round(rst * 50) / 100, 'Acompte 50 %')) + '</div>' : '') +
+      '<div class="pmg" role="radiogroup" aria-label="Mode de paiement">' +
+        '<button type="button" class="on" data-pm-mode="virement" role="radio" aria-checked="true">' + IC.bank + '<span>Virement</span></button>' +
+        '<button type="button" data-pm-mode="carte" role="radio" aria-checked="false">' + IC.card + '<span>Carte</span></button></div>' +
+      '<label class="pml">Reçu le <input class="pmdt" type="date" data-pm-d value="' + jour + '" max="' + jour + '"></label>' +
       '<p class="pmn" data-pm-n></p>' +
-      '<div class="pmf"><button type="button" class="pmc2" data-pm-x>Annuler</button><button type="button" class="pmok" data-pm-ok>' + IC.check + 'Enregistrer</button></div></div>';
+      '<button type="button" class="pmok" data-pm-ok>' + IC.check + '<span data-pm-t>Enregistrer</span></button></div>';
     document.body.appendChild(ov);
-    var inp = ov.querySelector('[data-pm-m]'), note = ov.querySelector('[data-pm-n]'), mode = 'virement';
-    var val = function () { var n = Number(String(inp.value).replace(/\s/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
+    var inp = ov.querySelector('[data-pm-m]'), note = ov.querySelector('[data-pm-n]'), lab = ov.querySelector('[data-pm-t]'), mode = 'virement';
+    var val = function () { var n = Number(String(inp.value).replace(/[\s\u00a0\u202f]/g, '').replace(',', '.')); return Number.isFinite(n) ? Math.round(n * 100) / 100 : NaN; };
+    var taille = function () { inp.style.width = Math.max(2, String(inp.value).length) * 0.62 + 0.3 + 'em'; };
     var maj = function () {
-      var v = val();
-      ov.querySelectorAll('[data-pm-v]').forEach(function (c) { c.classList.toggle('on', Number(c.dataset.pmV) === v); });
-      if (!(v > 0)) { note.textContent = ''; return; }
-      if (rst != null && v > rst + 0.009) { note.textContent = 'C’est plus que le reste dû (' + eur(rst) + ').'; note.className = 'pmn warn'; return; }
+      var v = val(); taille();
+      ov.querySelectorAll('[data-pm-v]').forEach(function (c) { c.classList.toggle('on', Math.abs(Number(c.dataset.pmV) - v) < 0.005); });
       note.className = 'pmn';
-      note.textContent = rst == null ? '' : v >= rst - 0.009 ? 'Le devis passera en « Payé ».' : 'Acompte : il restera ' + eur(Math.round((rst - v) * 100) / 100) + ' à encaisser.';
+      if (!(v > 0)) { note.textContent = ''; lab.textContent = 'Enregistrer'; return; }
+      if (rst != null && v > rst + 0.009) { note.textContent = 'C’est plus que le reste dû (' + eurC(rst) + ').'; note.className = 'pmn warn'; lab.textContent = 'Enregistrer'; return; }
+      var solde = rst != null && v >= rst - 0.009;
+      note.textContent = rst == null ? '' : solde ? 'Le dossier sera réglé.' : 'Il restera ' + eurC(Math.round((rst - v) * 100) / 100) + ' à encaisser.';
+      lab.textContent = (solde ? (deja > 0 ? 'Encaisser le solde' : 'Encaisser') : 'Enregistrer l’acompte') + ' · ' + eurC(v);
     };
     var fermer = function () { document.removeEventListener('keydown', esc1, true); ov.remove(); };
-    var esc1 = function (e) { if (e.key === 'Escape') { e.stopImmediatePropagation(); fermer(); } };
+    var esc1 = function (e) { if (e.key === 'Escape') { e.stopImmediatePropagation(); fermer(); } if (e.key === 'Enter' && e.target === inp) ov.querySelector('[data-pm-ok]').click(); };
     document.addEventListener('keydown', esc1, true);
     ov.addEventListener('click', function (e) {
       if (e.target === ov || e.target.closest('[data-pm-x]')) { fermer(); return; }
       var c = e.target.closest('[data-pm-v]'); if (c) { inp.value = vir(Number(c.dataset.pmV)); maj(); return; }
       var m = e.target.closest('[data-pm-mode]');
-      if (m) { mode = m.dataset.pmMode; ov.querySelectorAll('[data-pm-mode]').forEach(function (x) { x.classList.toggle('on', x === m); }); return; }
+      if (m) { mode = m.dataset.pmMode; ov.querySelectorAll('[data-pm-mode]').forEach(function (x) { x.classList.toggle('on', x === m); x.setAttribute('aria-checked', x === m ? 'true' : 'false'); }); return; }
       var ok = e.target.closest('[data-pm-ok]'); if (!ok) return;
       var v = val();
       if (!(v > 0) || (rst != null && v > rst + 0.009)) { inp.focus(); return; }
       ok.disabled = true;
       call({ action: 'paiement_ajouter', id: d.id, montant: v, mode: mode, recu_le: ov.querySelector('[data-pm-d]').value })
-        .then(function (j) { fermer(); toast(j.paye ? 'Devis réglé' : 'Acompte de ' + eur(v) + ' enregistré · reste ' + eur(j.reste)); load(); })
+        .then(function (j) { fermer(); toast(j.paye ? 'Dossier réglé' : 'Acompte de ' + eurC(v) + ' enregistré · reste ' + eurC(j.reste)); load(); })
         .catch(function (x) { ok.disabled = false; oops(x); });
     });
     inp.addEventListener('input', maj);
